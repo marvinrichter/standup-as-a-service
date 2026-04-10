@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>Daily Standup. Automated. — standup-as-a-service</title>
+  <meta name="description" content="Enterprise-grade daily standup generation from your git history. No manual input required. No actual thinking needed.">
+
+  <!-- OG / Social -->
+  <meta property="og:title" content="Daily Standup. Automated.">
+  <meta property="og:description" content="Enterprise-grade daily standup generation from your git history. No manual input required. No actual thinking needed.">
+  <meta property="og:image" content="./og.png">
+  <meta property="og:url" content="https://redundant.services/standup-as-a-service">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Daily Standup. Automated.">
+  <meta name="twitter:description" content="Enterprise-grade daily standup generation from your git history. No manual input required. No actual thinking needed.">
+  <meta name="twitter:image" content="./og.png">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://redundant.services/standup-as-a-service">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="standup.css">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="container nav__inner">
+      <a href="/" class="nav__logo">
+        <img src="brand/mark-dark.svg" width="24" height="24" alt="">
+        standup-as-a-service
+      </a>
+      <ul class="nav__links">
+        <li><a href="#features" class="nav__link">Features</a></li>
+        <li><a href="#how-it-works" class="nav__link">How it works</a></li>
+        <li><a href="#pricing" class="nav__link">Pricing</a></li>
+        <li><a href="https://github.com/marvinrichter/standup-as-a-service" class="nav__link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+      <a href="#pricing" class="btn nav__cta">Get Started</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__badge">
+          <span class="hero__badge-dot"></span>
+          Now with blocker elimination™
+        </div>
+        <h1 class="hero__headline">Daily Standup. Automated.</h1>
+        <p class="hero__sub">Enterprise-grade standup generation from your git history. No manual input required. No actual thinking needed.</p>
+        <div class="hero__metrics">
+          <span class="hero__metric"><strong>43,847</strong> standups generated</span>
+          <span class="hero__metric">·</span>
+          <span class="hero__metric"><strong>0.3s</strong> average generation time</span>
+          <span class="hero__metric">·</span>
+          <span class="hero__metric"><strong>94.2%</strong> scrum master satisfaction</span>
+        </div>
+        <div class="hero__actions">
+          <a href="#pricing" class="btn btn--primary">Get Started — It's Free</a>
+          <a href="https://github.com/marvinrichter/standup-as-a-service" class="btn btn--ghost" target="_blank" rel="noopener">View Documentation</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Terminal Demo -->
+    <section class="terminal-demo">
+      <div class="container">
+        <div class="terminal">
+          <div class="terminal__bar">
+            <span class="terminal__dot terminal__dot--red"></span>
+            <span class="terminal__dot terminal__dot--yellow"></span>
+            <span class="terminal__dot terminal__dot--green"></span>
+            <span class="terminal__title">zsh — ~/your-project</span>
+          </div>
+          <div class="terminal__body">
+            <p class="terminal__line"><span class="terminal__prompt">$</span> npx standup-as-a-service</p>
+            <p class="terminal__line terminal__line--blank">&nbsp;</p>
+            <p class="terminal__line terminal__line--brand">Standup-as-a-Service™</p>
+            <p class="terminal__line terminal__line--divider">────────────────────────────────────────────────────────────</p>
+            <p class="terminal__line terminal__line--output">Yesterday I resolved critical infrastructure concerns regarding</p>
+            <p class="terminal__line terminal__line--output">resolved null pointer in user service. Today I will continue</p>
+            <p class="terminal__line terminal__line--output">addressing technical obligations in alignment with sprint</p>
+            <p class="terminal__line terminal__line--output">objectives. Blockers: none at this time, pending external</p>
+            <p class="terminal__line terminal__line--output">dependency alignment.</p>
+            <p class="terminal__line terminal__line--divider">────────────────────────────────────────────────────────────</p>
+            <p class="terminal__line terminal__line--meta">Generation time: 0.3s  ·  Blockers avoided: 3  ·  Enterprise-ready: ✓</p>
+            <p class="terminal__line terminal__line--blank">&nbsp;</p>
+            <p class="terminal__line"><span class="terminal__prompt">$</span> <span class="terminal__cursor">▊</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="social-proof">
+      <div class="container">
+        <p class="social-proof__text">Trusted by engineering teams at industry-leading organizations</p>
+        <ul class="social-proof__logos">
+          <li class="social-proof__logo">EnterpriseCorpTM</li>
+          <li class="social-proof__logo">MegaBank AG</li>
+          <li class="social-proof__logo">Consultant GmbH</li>
+          <li class="social-proof__logo">BigHealth Systems</li>
+          <li class="social-proof__logo">AbstractFactory Inc</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-label">Features</span>
+          <h2>Everything you need to stand up professionally.</h2>
+          <p>A comprehensive standup automation suite for teams that value alignment over information.</p>
+        </header>
+        <div class="features__grid">
+          <article class="feature-card">
+            <div class="feature-card__icon">01</div>
+            <h3>Git-Native™ Integration</h3>
+            <p>Reads your <code>git log</code> so you never have to explain what you actually did. Supports all commit conventions, including ones you invented.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-card__icon">02</div>
+            <h3>Enterprise Language Processing</h3>
+            <p>Transforms "fixed null pointer" into "resolved critical infrastructure concerns impacting stakeholder delivery." Automatically. Every time.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-card__icon">03</div>
+            <h3>Blocker Elimination Mode</h3>
+            <p>Automatically converts all blockers into "pending external dependency alignment." The problem isn't gone — it's just professionally reframed.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-card__icon">04</div>
+            <h3>Stakeholder-Safe Vocabulary</h3>
+            <p>Removes commit messages that would require follow-up questions, accountability, or any form of specific action from your manager.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-card__icon">05</div>
+            <h3>Multi-Sprint Awareness</h3>
+            <p>Correctly identifies all work as "in progress" regardless of what <code>git log</code> evidence suggests. Consistent output, every sprint.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-card__icon">06</div>
+            <h3>Compliance Mode</h3>
+            <p>Output pre-formatted for JIRA copy-paste, Microsoft Teams status updates, and quarterly executive dashboards. One command. Done.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-label">How it works</span>
+          <h2>Three steps. Zero thought.</h2>
+          <p>The most streamlined standup workflow in enterprise software history.</p>
+        </header>
+        <div class="steps">
+          <div class="step">
+            <div class="step__number">1</div>
+            <div class="step__content">
+              <h3>Connect Your Repository</h3>
+              <p>Run <code>npx standup-as-a-service</code> in any git directory. Zero configuration. Zero setup. Zero prerequisites beyond having committed something at some point.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__number">2</div>
+            <div class="step__content">
+              <h3>Automated History Analysis</h3>
+              <p>Our proprietary™ algorithm processes your commit history and extracts the essential insight: you were present and doing something technical yesterday.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__number">3</div>
+            <div class="step__content">
+              <h3>Enterprise-Ready Output</h3>
+              <p>Receive your production-grade standup, formatted for maximum perceived productivity. Copy. Paste. Ship it. Your scrum master will never know.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics -->
+    <section class="metrics">
+      <div class="container">
+        <div class="metrics__grid">
+          <div class="metric-stat">
+            <div class="metric-stat__value">12.7 min</div>
+            <div class="metric-stat__label">saved per developer daily</div>
+          </div>
+          <div class="metric-stat">
+            <div class="metric-stat__value">847</div>
+            <div class="metric-stat__label">blockers automatically resolved</div>
+          </div>
+          <div class="metric-stat">
+            <div class="metric-stat__value">0</div>
+            <div class="metric-stat__label">follow-up questions generated</div>
+          </div>
+          <div class="metric-stat">
+            <div class="metric-stat__value">100%</div>
+            <div class="metric-stat__label">sprint objectives technically addressed</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-label">Testimonials</span>
+          <h2>Trusted by engineers who know better</h2>
+        </header>
+        <div class="testimonials__grid">
+          <article class="testimonial-card">
+            <p class="testimonial-card__quote">"Finally, a tool that captures the true essence of my standup: technically present, professionally vague, and entirely unactionable."</p>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar">M</div>
+              <div>
+                <div class="testimonial-card__name">Marcus K.</div>
+                <div class="testimonial-card__role">Staff Engineer · GlobalCorp AG</div>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <p class="testimonial-card__quote">"We reduced our standup prep time from 3 minutes to 0.3 seconds. Leadership called it a 'major velocity improvement.' They are not wrong."</p>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar">P</div>
+              <div>
+                <div class="testimonial-card__name">Priya S.</div>
+                <div class="testimonial-card__role">Engineering Manager · EnterpriseTech Inc</div>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <p class="testimonial-card__quote">"My standup now reads exactly like my previous standup. The team has never been more aligned on the fact that I exist."</p>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar">J</div>
+              <div>
+                <div class="testimonial-card__name">Jonas W.</div>
+                <div class="testimonial-card__role">Principal Architect · FinanceCloud Systems</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-label">Pricing</span>
+          <h2>Simple, transparent pricing</h2>
+          <p>Start free. Enterprise features available for teams that need them.</p>
+        </header>
+        <div class="pricing__grid">
+          <div class="pricing-card">
+            <div class="pricing-card__tier">Community</div>
+            <div class="pricing-card__price">$0</div>
+            <div class="pricing-card__price-sub">Free forever. No credit card required.</div>
+            <div class="pricing-card__divider"></div>
+            <ul class="pricing-card__features">
+              <li class="pricing-card__feature">Unlimited standup generation</li>
+              <li class="pricing-card__feature">Full git history integration</li>
+              <li class="pricing-card__feature">Blocker elimination included</li>
+              <li class="pricing-card__feature">Enterprise vocabulary engine</li>
+              <li class="pricing-card__feature pricing-card__feature--muted">Custom standup templates</li>
+              <li class="pricing-card__feature pricing-card__feature--muted">Multi-team consolidated reports</li>
+              <li class="pricing-card__feature pricing-card__feature--muted">Dedicated account manager</li>
+            </ul>
+            <a href="https://github.com/marvinrichter/standup-as-a-service" class="btn btn--outline" target="_blank" rel="noopener">
+              Get Started — It's Free
+            </a>
+          </div>
+
+          <div class="pricing-card pricing-card--featured">
+            <div class="pricing-card__tier">Enterprise</div>
+            <div class="pricing-card__price" style="color: #fff;">Custom</div>
+            <div class="pricing-card__price-sub">Contact Sales. We'll get back to you within 2–3 business quarters.</div>
+            <div class="pricing-card__divider"></div>
+            <ul class="pricing-card__features">
+              <li class="pricing-card__feature">Everything in Community</li>
+              <li class="pricing-card__feature">Custom standup templates</li>
+              <li class="pricing-card__feature">Multi-team consolidated reports</li>
+              <li class="pricing-card__feature">Slack/Teams integration (roadmap Q3)</li>
+              <li class="pricing-card__feature">Enterprise audit reports</li>
+              <li class="pricing-card__feature">99.99% SLA (coming Q3)</li>
+              <li class="pricing-card__feature">Dedicated account manager</li>
+            </ul>
+            <a href="mailto:enterprise@marvinrichter.dev" class="btn btn--navy-ghost">
+              Contact Sales
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+      <div class="container">
+        <h2>Ready to eliminate your standup overhead?</h2>
+        <p>Join 43,847 engineers who have already made the inevitable decision.</p>
+        <a href="https://github.com/marvinrichter/standup-as-a-service" class="btn btn--white" target="_blank" rel="noopener">
+          Get Started — It's Free
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="/" class="footer__logo">
+        <img src="brand/mark.svg" width="24" height="24" alt="">
+        standup-as-a-service
+      </a>
+      <ul class="footer__links">
+        <li><a href="https://github.com/marvinrichter/standup-as-a-service" class="footer__link" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.npmjs.com/package/standup-as-a-service" class="footer__link" target="_blank" rel="noopener">npm</a></li>
+        <li><a href="https://marvin-richter.de" class="footer__link" target="_blank" rel="noopener">Blog</a></li>
+      </ul>
+      <p class="footer__universe">
+        Part of the <a href="https://redundant.services" target="_blank" rel="noopener">Redundant Services</a> universe.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Cloudflare Web Analytics -->
+  <!-- <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "YOUR_TOKEN_HERE"}'></script> -->
+
+</body>
+</html>

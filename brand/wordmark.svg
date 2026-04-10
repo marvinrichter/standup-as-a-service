@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40" fill="none" aria-label="Service wordmark (light variant — for dark backgrounds)">
+  <!--
+    CUSTOMIZE: update the <text> content to your service name.
+    Font renders via @import below. Falls back to system-ui on GitHub/print.
+    For production/print: convert text to paths in Figma.
+  -->
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;display=swap');
+      .wordmark { font-family: 'Space Grotesk', system-ui, sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Mark -->
+  <rect x="0" y="4" width="22" height="22" rx="4" fill="white" opacity="0.35"/>
+  <rect x="10" y="14" width="22" height="22" rx="4" fill="white"/>
+
+  <!-- Service name — REPLACE TEXT CONTENT -->
+  <text x="40" y="28" class="wordmark" font-size="18" font-weight="700" fill="white">
+    Service Name
+  </text>
+</svg>

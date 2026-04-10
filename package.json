@@ -1,0 +1,33 @@
+{
+  "name": "standup-as-a-service",
+  "version": "1.0.0",
+  "description": "Enterprise-grade daily standup generation from your git history.",
+  "bin": {
+    "standup-as-a-service": "./bin/standup.js"
+  },
+  "keywords": [
+    "standup",
+    "scrum",
+    "git",
+    "enterprise",
+    "cli",
+    "developer-tools",
+    "satire"
+  ],
+  "author": "Marvin Richter <kontakt@marvin-richter.de> (https://marvin-richter.de)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marvinrichter/standup-as-a-service.git"
+  },
+  "homepage": "https://redundant.services/standup-as-a-service",
+  "bugs": {
+    "url": "https://github.com/marvinrichter/standup-as-a-service/issues"
+  },
+  "engines": {
+    "node": ">=14"
+  },
+  "files": [
+    "bin/"
+  ]
+}
