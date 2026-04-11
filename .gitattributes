@@ -1,0 +1,4 @@
+# Mark landing page assets as documentation so GitHub Linguist
+# detects the primary language as JavaScript (the CLI), not CSS.
+*.css      linguist-documentation
+index.html linguist-documentation
