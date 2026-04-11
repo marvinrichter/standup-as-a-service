@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap');
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -11,11 +11,11 @@
     width: 1200px;
     height: 630px;
     background: hsl(222, 47%, 11%);
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding: 80px 96px;
+    justify-content: space-between;
+    padding: 56px 80px;
     overflow: hidden;
     position: relative;
   }
@@ -37,133 +37,151 @@
     content: '';
     position: absolute;
     top: -200px;
-    right: -200px;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, hsl(217, 91%, 52%, 0.15) 0%, transparent 70%);
+    right: -100px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, hsla(217, 91%, 52%, 0.12) 0%, transparent 70%);
     pointer-events: none;
   }
 
-  .content { position: relative; z-index: 1; }
-
-  .badge {
-    display: inline-flex;
+  /* ── Layout ── */
+  .logo {
+    display: flex;
     align-items: center;
-    gap: 8px;
-    background: hsl(217, 91%, 52%, 0.12);
-    border: 1px solid hsl(217, 91%, 52%, 0.3);
-    border-radius: 100px;
-    padding: 6px 16px;
-    margin-bottom: 32px;
-    width: fit-content;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
   }
 
-  .badge__dot {
-    width: 7px;
-    height: 7px;
+  .logo__dot {
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    background: hsl(142, 71%, 55%);
-    box-shadow: 0 0 8px hsl(142, 71%, 55%);
+    background: hsl(142, 69%, 43%);
+    box-shadow: 0 0 10px hsl(142, 69%, 43%);
+    flex-shrink: 0;
   }
 
-  .badge__text {
+  .logo__name {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    color: hsl(217, 91%, 75%);
-    letter-spacing: 0.04em;
+    font-size: 15px;
+    color: hsl(220, 9%, 50%);
+    letter-spacing: 0.02em;
+  }
+
+  .main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 64px;
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    padding: 32px 0;
+  }
+
+  .copy {
+    flex: 1;
   }
 
   h1 {
-    font-size: 72px;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 56px;
     font-weight: 700;
-    line-height: 1.05;
+    line-height: 1.08;
     color: #fff;
-    margin-bottom: 24px;
     letter-spacing: -0.02em;
+    margin-bottom: 20px;
   }
 
-  .sub {
-    font-size: 22px;
+  .tagline {
+    font-size: 20px;
     color: hsl(220, 9%, 60%);
     line-height: 1.5;
-    margin-bottom: 52px;
-    max-width: 680px;
+    max-width: 520px;
   }
 
-  .metrics {
+  .metric-card {
+    flex-shrink: 0;
+    width: 260px;
+    background: hsl(222, 35%, 16%);
+    border: 1px solid hsl(222, 25%, 22%);
+    border-radius: 12px;
+    padding: 32px 28px;
     display: flex;
-    gap: 48px;
+    flex-direction: column;
     align-items: center;
+    text-align: center;
+    gap: 10px;
   }
 
-  .metric {
-    font-family: 'JetBrains Mono', monospace;
+  .metric-card__value {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: hsl(142, 69%, 43%);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .metric-card__label {
     font-size: 14px;
     color: hsl(220, 9%, 50%);
+    line-height: 1.4;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .bottom {
     display: flex;
     align-items: center;
-    gap: 8px;
-  }
-
-  .metric strong {
-    color: hsl(142, 71%, 55%);
-    font-weight: 600;
-  }
-
-  .metric-sep { color: hsl(222, 25%, 30%); }
-
-  .domain {
-    position: absolute;
-    bottom: 48px;
-    right: 96px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
-    color: hsl(220, 9%, 35%);
+    justify-content: space-between;
+    position: relative;
     z-index: 1;
   }
 
   .npm-cmd {
-    position: absolute;
-    bottom: 48px;
-    left: 96px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 15px;
-    color: hsl(220, 9%, 40%);
-    z-index: 1;
+    font-size: 14px;
+    color: hsl(220, 9%, 35%);
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
 
-  .npm-cmd .prompt { color: hsl(217, 91%, 60%); }
-  .npm-cmd .cmd    { color: hsl(220, 9%, 65%); }
+  .npm-cmd .prompt { color: hsl(217, 91%, 55%); }
+
+  .domain {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: hsl(220, 9%, 35%);
+  }
 </style>
 </head>
 <body>
-  <div class="content">
-    <div class="badge">
-      <div class="badge__dot"></div>
-      <span class="badge__text">Now with blocker elimination™</span>
+
+  <div class="logo">
+    <div class="logo__dot"></div>
+    <span class="logo__name">standup-as-a-service</span>
+  </div>
+
+  <div class="main">
+    <div class="copy">
+      <h1>Daily Standup.<br>Automated.</h1>
+      <p class="tagline">Enterprise-grade standup generation<br>from your git history.</p>
     </div>
-
-    <h1>Daily Standup.<br>Automated.</h1>
-
-    <p class="sub">Enterprise-grade standup generation from your git history.<br>No manual input required. No actual thinking needed.</p>
-
-    <div class="metrics">
-      <div class="metric"><strong>43,847</strong> standups generated</div>
-      <div class="metric-sep">·</div>
-      <div class="metric"><strong>0.3s</strong> avg generation time</div>
-      <div class="metric-sep">·</div>
-      <div class="metric"><strong>94.2%</strong> scrum master satisfaction</div>
+    <div class="metric-card">
+      <div class="metric-card__value">43,847</div>
+      <div class="metric-card__label">standups<br>generated</div>
     </div>
   </div>
 
-  <div class="npm-cmd">
-    <span class="prompt">$</span>
-    <span class="cmd">npx standup-as-a-service</span>
+  <div class="bottom">
+    <div class="npm-cmd">
+      <span class="prompt">$</span>
+      <span>npx standup-as-a-service</span>
+    </div>
+    <div class="domain">redundant.services</div>
   </div>
 
-  <div class="domain">redundant.services</div>
 </body>
 </html>
