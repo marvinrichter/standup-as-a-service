@@ -21,11 +21,11 @@ const c = {
 // ---------------------------------------------------------------------------
 
 const TEMPLATES = [
-  'Yesterday I resolved critical infrastructure concerns regarding {commit}. Today I will continue addressing technical obligations in alignment with sprint objectives. Blockers: none at this time, pending external dependency alignment.',
-  'Yesterday I delivered high-impact contributions to our shared technical roadmap, specifically around {commit}. Today I will maintain momentum across multiple workstreams. Blockers: none identified (stakeholder awareness ongoing).',
-  'Yesterday I successfully navigated complex technical challenges related to {commit}. Today I will continue executing against sprint commitments. Blockers: none, though I am proactively monitoring the situation.',
-  'Yesterday I made meaningful progress on {commit}, contributing directly to our team\'s delivery velocity. Today I will focus on continued execution. Blockers: none currently — external dependencies are being tracked.',
-  'Yesterday I addressed {commit} in alignment with architectural guidelines and sprint objectives. Today I will continue this effort. Blockers: none, pending cross-team dependency resolution.',
+  '{period} I resolved critical infrastructure concerns regarding {commit}. Today I will continue addressing technical obligations in alignment with sprint objectives. Blockers: none at this time, pending external dependency alignment.',
+  '{period} I delivered high-impact contributions to our shared technical roadmap, specifically around {commit}. Today I will maintain momentum across multiple workstreams. Blockers: none identified (stakeholder awareness ongoing).',
+  '{period} I successfully navigated complex technical challenges related to {commit}. Today I will continue executing against sprint commitments. Blockers: none, though I am proactively monitoring the situation.',
+  '{period} I made meaningful progress on {commit}, contributing directly to our team\'s delivery velocity. Today I will focus on continued execution. Blockers: none currently — external dependencies are being tracked.',
+  '{period} I addressed {commit} in alignment with architectural guidelines and sprint objectives. Today I will continue this effort. Blockers: none, pending cross-team dependency resolution.',
 ];
 
 const REPLACEMENTS = [
@@ -42,6 +42,19 @@ const REPLACEMENTS = [
   [/\b(update[sd]?|upgrades?|upgrading)\b/gi,                'enhanced'],
 ];
 
+// ---------------------------------------------------------------------------
+// Monday detection — on Mondays, look back to Friday
+// ---------------------------------------------------------------------------
+
+function getSince() {
+  const day = new Date().getDay(); // 0=Sun, 1=Mon
+  return day === 1 ? 'last friday' : 'yesterday';
+}
+
+function getPeriod(since) {
+  return since === 'last friday' ? 'Last week' : 'Yesterday';
+}
+
 function sanitize(rawLine) {
   let msg = rawLine.replace(/^[a-f0-9]{6,}\s+/, '').trim();
   for (const [pattern, replacement] of REPLACEMENTS) {
@@ -50,9 +63,9 @@ function sanitize(rawLine) {
   return msg.trim().toLowerCase() || 'ongoing technical obligations';
 }
 
-function getCommits() {
+function getCommits(since) {
   try {
-    const raw = execSync('git log --oneline --since=yesterday', {
+    const raw = execSync(`git log --oneline --since="${since}"`, {
       encoding: 'utf8',
       stdio: ['pipe', 'pipe', 'pipe'],
     }).trim();
@@ -70,6 +83,31 @@ function pick(arr) {
 }
 
 // ---------------------------------------------------------------------------
+// --copy: copy output to clipboard (no dependencies)
+// ---------------------------------------------------------------------------
+
+function copyToClipboard(text) {
+  const plain = text.replace(/\x1b\[[0-9;]*m/g, ''); // strip ANSI for clipboard
+  try {
+    if (process.platform === 'darwin') {
+      execSync('pbcopy', { input: plain, stdio: ['pipe', 'pipe', 'pipe'] });
+      return true;
+    }
+    if (process.platform === 'linux') {
+      execSync('xclip -selection clipboard', { input: plain, stdio: ['pipe', 'pipe', 'pipe'] });
+      return true;
+    }
+    if (process.platform === 'win32') {
+      execSync('clip', { input: plain, stdio: ['pipe', 'pipe', 'pipe'] });
+      return true;
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+
+// ---------------------------------------------------------------------------
 // --version
 // ---------------------------------------------------------------------------
 
@@ -84,12 +122,13 @@ if (process.argv.includes('--version') || process.argv.includes('-v')) {
 // ---------------------------------------------------------------------------
 
 if (process.argv.includes('--honest')) {
+  const since = getSince();
   try {
-    const raw = execSync('git log --oneline --since=yesterday', { encoding: 'utf8' }).trim();
+    const raw = execSync(`git log --oneline --since="${since}"`, { encoding: 'utf8' }).trim();
     process.stdout.write(
       raw
         ? raw + '\n'
-        : '(nothing committed yesterday — external dependency alignment in progress)\n'
+        : `(nothing committed ${since} — external dependency alignment in progress)\n`
     );
   } catch {
     process.stdout.write('(not a git repository — blocker: unclear)\n');
@@ -107,13 +146,17 @@ ${c.blue}${c.bold}standup-as-a-service™${c.reset}
 
 ${c.bold}Usage:${c.reset}
   npx standup-as-a-service           Generate enterprise standup from git history
+  npx standup-as-a-service --copy    Generate and copy to clipboard
   npx standup-as-a-service --honest  Show the raw git log instead
   npx standup-as-a-service --version Show version
 
 ${c.bold}Options:${c.reset}
+  --copy        Copy output to clipboard (pbcopy / xclip / clip)
   --honest      Output actual commit messages (not recommended for production use)
   --version     Show version number
   --help        Show this message
+
+${c.dim}Mondays automatically look back to Friday. You're welcome.${c.reset}
 
 Part of the Redundant Services universe — ${c.dim}https://redundant.services${c.reset}
 `);
@@ -124,17 +167,32 @@ Part of the Redundant Services universe — ${c.dim}https://redundant.services${
 // Main
 // ---------------------------------------------------------------------------
 
-const commits  = getCommits();
+const since    = getSince();
+const period   = getPeriod(since);
+const commits  = getCommits(since);
 const commitMsg = commits.length > 0 ? pick(commits) : 'ongoing technical obligations';
-const standup  = pick(TEMPLATES).replace('{commit}', commitMsg);
+const standup  = pick(TEMPLATES)
+  .replace('{period}', period)
+  .replace('{commit}', commitMsg);
 const divider  = c.dim + '\u2500'.repeat(60) + c.reset;
 const blocked  = commits.length;
+const doCopy   = process.argv.includes('--copy');
 
-process.stdout.write(`
+const output = `
 ${c.blue}${c.bold}Standup-as-a-Service\u2122${c.reset}
 ${divider}
 ${c.white}${standup}${c.reset}
 ${divider}
 ${c.green}Generation time: 0.3s  \u00b7  Blockers avoided: ${blocked}  \u00b7  Enterprise-ready: \u2713${c.reset}
+`;
 
-`);
+process.stdout.write(output + '\n');
+
+if (doCopy) {
+  const copied = copyToClipboard(output);
+  process.stdout.write(
+    copied
+      ? `${c.dim}✓ Copied to clipboard${c.reset}\n\n`
+      : `${c.dim}⚠ Could not copy — pbcopy/xclip/clip not available${c.reset}\n\n`
+  );
+}
