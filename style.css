@@ -270,7 +270,7 @@ h1, h2, h3, h4 {
   justify-content: center;
   gap: var(--space-6);
   flex-wrap: wrap;
-  margin-bottom: var(--space-10);
+  margin-bottom: var(--space-8);
 }
 
 .hero__metric {
@@ -287,8 +287,9 @@ h1, h2, h3, h4 {
 .hero__actions {
   display: flex;
   justify-content: center;
-  gap: var(--space-3);
+  gap: var(--space-4);
   flex-wrap: wrap;
+  margin-bottom: var(--space-16);
 }
 
 .btn {
