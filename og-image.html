@@ -20,7 +20,6 @@
     position: relative;
   }
 
-  /* Subtle grid */
   body::before {
     content: '';
     position: absolute;
@@ -32,7 +31,6 @@
     opacity: 0.3;
   }
 
-  /* Glow */
   body::after {
     content: '';
     position: absolute;
@@ -44,7 +42,6 @@
     pointer-events: none;
   }
 
-  /* ── Layout ── */
   .logo {
     display: flex;
     align-items: center;
@@ -53,7 +50,7 @@
     z-index: 1;
   }
 
-  .logo__mark {
+  .logo img {
     width: 24px;
     height: 24px;
     flex-shrink: 0;
@@ -77,9 +74,7 @@
     padding: 32px 0;
   }
 
-  .copy {
-    flex: 1;
-  }
+  .copy { flex: 1; }
 
   h1 {
     font-family: 'Space Grotesk', system-ui, sans-serif;
@@ -92,7 +87,9 @@
   }
 
   .tagline {
-    font-size: 20px;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 24px;
+    font-weight: 400;
     color: hsl(220, 9%, 60%);
     line-height: 1.5;
     max-width: 520px;
@@ -122,10 +119,10 @@
   }
 
   .metric-card__label {
-    font-size: 14px;
-    color: hsl(220, 9%, 50%);
-    line-height: 1.4;
     font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: hsl(220, 9%, 60%);
+    line-height: 1.4;
   }
 
   .bottom {
@@ -139,35 +136,32 @@
   .npm-cmd {
     font-family: 'JetBrains Mono', monospace;
     font-size: 14px;
-    color: hsl(220, 9%, 35%);
+    color: hsl(220, 9%, 45%);
     display: flex;
     align-items: center;
     gap: 8px;
   }
 
-  .npm-cmd .prompt { color: hsl(217, 91%, 55%); }
+  .npm-cmd .prompt { color: hsl(217, 91%, 60%); }
 
   .domain {
     font-family: 'JetBrains Mono', monospace;
     font-size: 14px;
-    color: hsl(220, 9%, 35%);
+    color: hsl(220, 9%, 45%);
   }
 </style>
 </head>
 <body>
 
   <div class="logo">
-    <svg class="logo__mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="2" y="2" width="22" height="22" rx="5" fill="hsl(217, 91%, 52%)" opacity="0.35"/>
-      <rect x="16" y="16" width="22" height="22" rx="5" fill="hsl(217, 91%, 52%)"/>
-    </svg>
+    <img src="brand/mark.svg" width="24" height="24" alt="">
     <span class="logo__name">standup-as-a-service</span>
   </div>
 
   <div class="main">
     <div class="copy">
       <h1>Daily Standup.<br>Automated.</h1>
-      <p class="tagline">Enterprise-grade standup generation<br>from your git history.</p>
+      <p class="tagline">Enterprise-grade standup generation from your git history.</p>
     </div>
     <div class="metric-card">
       <div class="metric-card__value">43,847</div>
