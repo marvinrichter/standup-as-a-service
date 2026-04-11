@@ -656,6 +656,10 @@ h1, h2, h3, h4 {
   margin-bottom: var(--space-6);
 }
 
+.pricing-card--featured .pricing-card__price-sub {
+  color: var(--neutral-300);
+}
+
 .pricing-card__divider {
   height: 1px;
   background: var(--neutral-200);
