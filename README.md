@@ -42,6 +42,13 @@ Generation time: 0.3s  ·  Blockers avoided: 3  ·  Enterprise-ready: ✓
 ```
 
 ```bash
+# Copy directly to clipboard — ready to paste into Slack/Teams
+npx standup-as-a-service --copy
+
+# Monday? Automatically looks back to Friday
+# (run on any Monday, works without configuration)
+npx standup-as-a-service
+
 # --honest: see what you actually did
 npx standup-as-a-service --honest
 ```
@@ -58,13 +65,13 @@ Every developer knows the feeling: it's 9:58am, standup starts in two minutes, a
 
 The real problem: standup meetings are a ritual of converting precise technical work into vague status updates that satisfy nobody. `standup-as-a-service` automates the translation layer — and makes the theater visible.
 
-Full writeup: [I built a tool that writes your standups so you can focus on blocking your blockers](https://marvin-richter.de/blog/standup-as-a-service)
-
 ## Features
 
 - **Git-Native™ Integration** — Reads your `git log` so you never have to explain what you actually did
 - **Enterprise Language Processing** — Transforms "fixed null pointer" into "resolved critical infrastructure concerns"
 - **Blocker Elimination Mode** — All blockers become "pending external dependency alignment"
+- **Monday Recovery Protocol** — Automatically detects Mondays and looks back to Friday. No configuration needed.
+- **`--copy` flag** — Copies output to clipboard (pbcopy / xclip / clip). Paste directly into Slack.
 - **`--honest` flag** — Output raw git log for when you're feeling brave
 
 ## API
@@ -73,7 +80,9 @@ Full writeup: [I built a tool that writes your standups so you can focus on bloc
 standup-as-a-service [options]
 
 Options:
+  --copy      Copy output to clipboard (pbcopy / xclip / clip)
   --honest    Output actual commit messages (not recommended for production use)
+  --version   Show version number
   --help      Show this message
 ```
 
