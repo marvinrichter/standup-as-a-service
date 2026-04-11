@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1200px;
+    height: 630px;
+    background: hsl(222, 47%, 11%);
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 96px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Subtle grid */
+  body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(hsl(222, 25%, 22%) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(222, 25%, 22%) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.3;
+  }
+
+  /* Glow */
+  body::after {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, hsl(217, 91%, 52%, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .content { position: relative; z-index: 1; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: hsl(217, 91%, 52%, 0.12);
+    border: 1px solid hsl(217, 91%, 52%, 0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    margin-bottom: 32px;
+    width: fit-content;
+  }
+
+  .badge__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: hsl(142, 71%, 55%);
+    box-shadow: 0 0 8px hsl(142, 71%, 55%);
+  }
+
+  .badge__text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: hsl(217, 91%, 75%);
+    letter-spacing: 0.04em;
+  }
+
+  h1 {
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+
+  .sub {
+    font-size: 22px;
+    color: hsl(220, 9%, 60%);
+    line-height: 1.5;
+    margin-bottom: 52px;
+    max-width: 680px;
+  }
+
+  .metrics {
+    display: flex;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .metric {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: hsl(220, 9%, 50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .metric strong {
+    color: hsl(142, 71%, 55%);
+    font-weight: 600;
+  }
+
+  .metric-sep { color: hsl(222, 25%, 30%); }
+
+  .domain {
+    position: absolute;
+    bottom: 48px;
+    right: 96px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: hsl(220, 9%, 35%);
+    z-index: 1;
+  }
+
+  .npm-cmd {
+    position: absolute;
+    bottom: 48px;
+    left: 96px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    color: hsl(220, 9%, 40%);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .npm-cmd .prompt { color: hsl(217, 91%, 60%); }
+  .npm-cmd .cmd    { color: hsl(220, 9%, 65%); }
+</style>
+</head>
+<body>
+  <div class="content">
+    <div class="badge">
+      <div class="badge__dot"></div>
+      <span class="badge__text">Now with blocker elimination™</span>
+    </div>
+
+    <h1>Daily Standup.<br>Automated.</h1>
+
+    <p class="sub">Enterprise-grade standup generation from your git history.<br>No manual input required. No actual thinking needed.</p>
+
+    <div class="metrics">
+      <div class="metric"><strong>43,847</strong> standups generated</div>
+      <div class="metric-sep">·</div>
+      <div class="metric"><strong>0.3s</strong> avg generation time</div>
+      <div class="metric-sep">·</div>
+      <div class="metric"><strong>94.2%</strong> scrum master satisfaction</div>
+    </div>
+  </div>
+
+  <div class="npm-cmd">
+    <span class="prompt">$</span>
+    <span class="cmd">npx standup-as-a-service</span>
+  </div>
+
+  <div class="domain">redundant.services</div>
+</body>
+</html>
