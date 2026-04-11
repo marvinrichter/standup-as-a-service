@@ -53,12 +53,9 @@
     z-index: 1;
   }
 
-  .logo__dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: hsl(142, 69%, 43%);
-    box-shadow: 0 0 10px hsl(142, 69%, 43%);
+  .logo__mark {
+    width: 24px;
+    height: 24px;
     flex-shrink: 0;
   }
 
@@ -160,7 +157,10 @@
 <body>
 
   <div class="logo">
-    <div class="logo__dot"></div>
+    <svg class="logo__mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="22" height="22" rx="5" fill="hsl(217, 91%, 52%)" opacity="0.35"/>
+      <rect x="16" y="16" width="22" height="22" rx="5" fill="hsl(217, 91%, 52%)"/>
+    </svg>
     <span class="logo__name">standup-as-a-service</span>
   </div>
 
